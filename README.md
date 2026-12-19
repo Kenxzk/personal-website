@@ -11,7 +11,7 @@ Static Astro site for a one-page researcher profile connecting scientific ML, au
 - The AutoResearch workflow diagram describes implemented methods, not a performance result. Keep unpublished metrics, internal logs, and candidate sequences out of the public site.
 - Publication links include the canonical [ICML proceedings](https://proceedings.mlr.press/v306/wang26cc.html), arXiv, and public code. The protein project's [competition challenge](https://proteinbase.com/competitions/anthropic-adaptyv-2026/challenges/pmhc) is context, not an affiliation or endorsement. Add project code links only after verifying they are public.
 - The page description is set in `src/pages/index.astro`, with the same default in `src/layouts/Layout.astro`.
-- Replace `public/resume.pdf` to update the CV link at `/resume.pdf`.
+- The profile menu and Contact links share the `resumes` array. Keep `public/resume.pdf` as the ML Research Engineer résumé for existing links. Use `public/resume-ai-for-biology.pdf` for AI for Biology. Both website copies omit the phone number from the application versions.
 - Additional projects use compact text rows so the main research remains the focus.
 
 ## Research figures
