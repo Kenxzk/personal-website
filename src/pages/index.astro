@@ -9,10 +9,17 @@ const profileLinks = [
 	{ label: 'Email', href: 'mailto:xzhongal@berkeley.edu' },
 ];
 
+const proteinDesignLinks = [
+	{ label: 'Official review', href: 'https://proteinbase.com/competitions/anthropic-adaptyv-2026/selected?participant=kenxkz#participants' },
+	{ label: 'My submission', href: 'https://proteinbase.com/collections/anthropic-adaptyv-protein-design-competition-submission-1-1eNUHCGdDO' },
+	{ label: 'Challenge 5', href: 'https://proteinbase.com/competitions/anthropic-adaptyv-2026/challenges/pmhc' },
+];
+
 const news = [
 	{
-		date: 'Oct 2026',
-		text: 'Exploring computational protein design and the reliability of model-based screening through an independent competition project.',
+		date: 'Dec 2026',
+		text: 'All three of my designs were selected for wet-lab validation in the 2026 Anthropic × Adaptyv Protein Design Competition. I ranked joint 13th in the Open Track selection stage for the KRAS G12D pMHC challenge.',
+		href: '#protein-design',
 	},
 	{
 		date: 'June 2026',
@@ -131,7 +138,7 @@ const projects = [
 					I study how machine learning models fail and build tools for systematic scientific experimentation. I’m a co-first author of an ICML 2026 paper on optimization failure modes in scientific machine learning.
 				</p>
 				<p class="mt-4 max-w-2xl text-base leading-7 text-neutral-600">
-					My work connects understanding ML failures, automating experiments, and applying ML to biological design. I’m developing SciML AutoResearch and exploring protein modeling and design, with a focus on reliable evaluation.
+					I’m developing SciML AutoResearch to automate controlled experiments. In my independent <a class="font-medium text-teal-800 underline decoration-teal-600/50 underline-offset-4 hover:decoration-teal-800" href="#protein-design">protein design study</a>, all three miniproteins I submitted were selected for wet-lab validation.
 				</p>
 				<p class="mt-4 text-base leading-7 text-neutral-600">
 					HKUST Mathematics graduate (Computer Science Track), with research experience alongside Dartmouth and UC Berkeley collaborators.
@@ -236,21 +243,31 @@ const projects = [
 						</figure>
 					</article>
 					<article id="protein-design" class="rounded-lg border border-neutral-200 p-6 sm:p-7">
-						<p class="text-sm font-semibold text-teal-800">Independent project · Computationally evaluated · Ongoing</p>
-						<h3 class="mt-3 text-2xl font-semibold text-neutral-950">Computational Protein Design</h3>
-						<p class="mt-4 text-base leading-7 text-neutral-700">An independent exploration of KRAS G12D peptide–MHC binder design for the Anthropic × Adaptyv 2026 Protein Design Competition, extending my work in scientific ML into AI for Biology.</p>
+						<p class="text-sm font-semibold text-teal-800">Independent research · Oct–Nov 2026</p>
+						<h3 class="mt-3 text-balance text-2xl font-semibold leading-8 text-neutral-950">AI-Driven Protein Design for <span class="inline-block">Mutation-Specific</span> Cancer Antigen Recognition</h3>
+						<p class="mt-4 text-base leading-7 text-neutral-700">Can a protein designed from scratch distinguish the KRAS G12D peptide–MHC complex from its wild-type counterpart when the two peptides differ by just one amino acid?</p>
 						<dl class="mt-5 space-y-4">
 							<div>
-									<dt class="text-sm font-semibold text-neutral-950">What I built</dt>
-									<dd class="mt-1 text-base leading-7 text-neutral-700">Candidate-generation workflows using BoltzGen and SolubleMPNN, with Boltz-2 and ESMFold2 evaluation against the mutant target, wild-type target, and peptide-free control.</dd>
-								</div>
-								<div>
-									<dt class="text-sm font-semibold text-neutral-950">Experimental rigor</dt>
-									<dd class="mt-1 text-base leading-7 text-neutral-700">Sequence and structure checks, matched-seed comparisons, interface geometry analysis, and reproducible GPU runs with archived inputs and outputs. Current work tests the screening criteria against published binding references and an assay-reported nonbinding case.</dd>
-								</div>
-							</dl>
-						<p class="mt-5 border-t border-neutral-200 pt-4 text-sm leading-6 text-neutral-600">As of November 6, 2026: computational evaluation is ongoing; no competition submission or wet-lab binding validation.</p>
-						<a class="mt-4 inline-flex min-h-10 items-center rounded-md border border-neutral-300 px-3 text-sm font-semibold text-neutral-800 hover:border-teal-700 hover:text-teal-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700" href="https://proteinbase.com/competitions/anthropic-adaptyv-2026/challenges/pmhc" target="_blank" rel="noreferrer">Competition challenge</a>
+								<dt class="text-sm font-semibold text-neutral-950">De novo design</dt>
+								<dd class="mt-1 text-base leading-7 text-neutral-700">I built a protein design pipeline on NERSC’s Perlmutter supercomputer, using AI coding agents to automate experiment scheduling and result tracking. Across 240 rounds of computational experiments and follow-up studies, I explored 515 distinct sequences.</dd>
+							</div>
+							<div>
+								<dt class="text-sm font-semibold text-neutral-950">Computational evaluation</dt>
+								<dd class="mt-1 text-base leading-7 text-neutral-700">I compared Boltz-2 and ESMFold2 structure predictions across random seeds for the mutant complex, the wild-type complex, and peptide-free MHC. I submitted three 80-residue miniproteins with distinct sequences on a shared backbone.</dd>
+							</div>
+						</dl>
+						<div class="mt-5 border-t border-neutral-200 pt-5">
+							<p class="text-base font-semibold text-teal-800">All three submitted designs selected for wet-lab validation</p>
+							<p class="mt-2 text-sm leading-6 text-neutral-700">2026 Anthropic × Adaptyv Protein Design Competition · Open Track (Track 3)</p>
+							<p class="mt-1 text-sm leading-6 text-neutral-600">As of <time datetime="2026-12-18">December 18, 2026</time>, binding and specificity measurements from Adaptyv’s lab are pending.</p>
+							<div class="mt-4 flex flex-wrap gap-3">
+								{proteinDesignLinks.map((link) => (
+									<a class="inline-flex min-h-10 items-center rounded-md border border-neutral-300 px-3 text-sm font-semibold text-neutral-800 hover:border-teal-700 hover:text-teal-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700" href={link.href} target="_blank" rel="noreferrer">
+										{link.label}
+									</a>
+								))}
+							</div>
+						</div>
 					</article>
 				</div>
 			</div>
@@ -266,7 +283,10 @@ const projects = [
 					{news.map((item) => (
 						<li class="grid gap-2 border-b border-neutral-200 pb-5 sm:grid-cols-[120px_1fr]">
 							<time class="text-sm font-semibold text-neutral-500">{item.date}</time>
-							<p class="text-base leading-7 text-neutral-700">{item.text}</p>
+							<p class="text-base leading-7 text-neutral-700">
+								{item.text}
+								{item.href && <a class="inline-block font-medium text-teal-800 underline decoration-teal-600/50 underline-offset-4 hover:decoration-teal-800" href={item.href}>Research details</a>}
+							</p>
 						</li>
 					))}
 				</ol>
