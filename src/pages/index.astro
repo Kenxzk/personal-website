@@ -19,18 +19,18 @@ const proteinDesignLinks = [
 const news = [
 	{
 		date: 'Dec 2026',
-		text: 'Anthropic × Adaptyv selected all three of my KRAS G12D designs for wet-lab testing. I ranked joint 13th in the Open Track selection stage.',
+		text: 'All three designs I submitted to the Anthropic × Adaptyv competition were selected for wet-lab testing. I tied for 13th in the Open Track selection for the KRAS G12D pMHC challenge.',
 		href: '#protein-design',
+	},
+	{
+		date: 'July 2026',
+		text: 'Our paper on regime-specific optimization in scientific ML appeared in the ICML 2026 proceedings.',
+		href: '#publications',
 	},
 	{
 		date: 'June 2026',
 		text: 'Started SciML AutoResearch to study agent-assisted experimentation on neural operator benchmarks.',
 		href: '#sciml-autoresearch',
-	},
-	{
-		date: 'May 2026',
-		text: 'Our paper on optimization in scientific ML was accepted at ICML 2026.',
-		href: '#publications',
 	},
 	{
 		date: 'May 2026',
@@ -43,7 +43,7 @@ const publications = [
 		title:
 			'Unveiling Multi-regime Patterns in SciML: Distinct Failure Modes and Regime-specific Optimization',
 		venue: 'ICML 2026',
-		authors: ['Yuxin Wang*', 'Yuanzhe Hu*', 'Xiaokun Zhong*'],
+		authors: ['Yuxin Wang*', 'Yuanzhe Hu*', 'Xiaokun Zhong*', 'Xiaopeng Wang*'],
 		note: '* Equal contribution',
 		links: [
 			{ label: 'Proceedings', href: 'https://proceedings.mlr.press/v306/wang26cc.html' },
@@ -61,12 +61,12 @@ const researchWorkflow = [
 
 const experience = [
 	{
-		role: 'Research Engineer, ML Systems & Scientific AI',
-		org: 'Dartmouth College · UC Berkeley collaborators',
+		role: 'Research Engineer, AI Systems & Scientific ML',
+		org: 'In collaboration with researchers at Dartmouth College and UC Berkeley',
 		date: 'Feb 2025 - Present',
 		location: 'Berkeley, CA',
 		points: [
-			'Investigated failure modes and training instability in scientific AI systems under stiff PDE and other challenging regimes.',
+			'Investigate training instability and generalization in scientific ML, including models for stiff partial differential equations.',
 			'Implemented second-order optimization pipelines in PyTorch and scaled reproducible experiments on Slurm-based HPC clusters.',
 		],
 	},
@@ -82,12 +82,12 @@ const experience = [
 	},
 	{
 		role: 'BSc in Mathematics, Computer Science Track',
-		org: 'Hong Kong University of Science & Technology',
-		date: 'Sep 2022 - Jun 2026',
+		org: 'The Hong Kong University of Science and Technology',
+		date: 'Sep 2022 - May 2026',
 		location: 'Hong Kong',
 		points: [
-			'Coursework includes differential equations, artificial intelligence, and probability theory.',
-			'Visiting student in Computer Science at UC Berkeley from Dec 2025 to May 2026.',
+			'Coursework included differential equations, artificial intelligence, and probability theory.',
+			'Visiting student in Computer Science and Mathematics at UC Berkeley from Dec 2025 to May 2026.',
 		],
 	},
 ];
@@ -134,11 +134,11 @@ const projects = [
 					Scientific ML · Autonomous Research <span class="max-sm:block"><span class="hidden sm:inline">· </span>AI for Biology</span>
 				</p>
 				<p class="mt-5 text-base leading-7 text-neutral-700">
-					I’m a co-first author of an <a class="research-link" href="#publications">ICML 2026 paper</a> on why optimization fails in scientific ML. I’m building <a class="research-link" href="#sciml-autoresearch">SciML AutoResearch</a> to automate experiments.
-					In my independent protein design study, all three submissions were selected for wet-lab validation.
+					I’m a co-first author of an <a class="research-link" href="#publications">ICML 2026 paper</a> on how training regimes affect optimizer performance. I’m building <a class="research-link" href="#sciml-autoresearch">SciML AutoResearch</a> to automate experiments.
+					All three protein designs I submitted as an independent researcher were selected for wet-lab validation.
 				</p>
 				<p class="mt-3 text-sm leading-6 text-neutral-600">
-					BSc in Mathematics from HKUST. I’ve worked with researchers at Dartmouth and UC Berkeley.
+					I collaborate with researchers at Dartmouth and UC Berkeley on scientific ML. I hold a BSc in Mathematics from HKUST.
 				</p>
 				<div class="mt-6 flex flex-wrap items-center justify-between gap-1 sm:justify-start sm:gap-2 lg:gap-3" aria-label="Profile links">
 					{profileLinks.map((link) => (
@@ -200,7 +200,7 @@ const projects = [
 								))}et al.
 							</p>
 							<p class="mt-1 text-xs text-neutral-600">{publication.note}</p>
-							<p class="research-copy">We found three training regimes across physics-informed neural networks, neural operators, and neural ODEs. The most effective optimizer depended on whether a model was well trained, undertrained, or overtrained.</p>
+							<p class="research-copy">We observed three training regimes across physics-informed neural networks, neural operators, and neural ODEs. No single optimization method performed best across all three regimes.</p>
 							<figure class="my-5">
 								<a class="block" href="/research/icml-2026-fig5.png" target="_blank" rel="noreferrer" aria-label="Open Figure 5 at full size">
 									<!-- Wrap the five original panels after the two PINNs on narrow screens. -->
@@ -213,7 +213,7 @@ const projects = [
 							</figure>
 							<div class="border-t border-neutral-200 pt-5">
 								<h4 class="text-sm font-semibold text-neutral-950">My contribution</h4>
-								<p class="research-copy mt-1">I led the analysis of how optimizer performance varied across the three training regimes. I implemented second-order methods in PyTorch and built reproducible Slurm workflows for ablation studies.</p>
+								<p class="research-copy mt-1">I led the comparison of optimization methods across well-trained, under-trained, and over-trained regimes. I implemented second-order methods in PyTorch and built reproducible Slurm workflows for ablation studies.</p>
 							</div>
 							<ResearchLinks links={publication.links} />
 						</article>
