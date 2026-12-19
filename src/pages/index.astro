@@ -1,10 +1,11 @@
 ---
+import ResearchLinks from '../components/ResearchLinks.astro';
 import Layout from '../layouts/Layout.astro';
 
 const profileLinks = [
 	{ label: 'CV', href: '/resume.pdf', primary: true },
 	{ label: 'GitHub', href: 'https://github.com/Kenxzk', external: true },
-	{ label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=wLJvNMoAAAAJ', external: true },
+	{ label: 'Google Scholar', shortLabel: 'Scholar', href: 'https://scholar.google.com/citations?user=wLJvNMoAAAAJ', external: true },
 	{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/xiaokun-ken-zhong/', external: true },
 	{ label: 'Email', href: 'mailto:xzhongal@berkeley.edu' },
 ];
@@ -18,20 +19,18 @@ const proteinDesignLinks = [
 const news = [
 	{
 		date: 'Dec 2026',
-		text: 'All three of my designs were selected for wet-lab validation in the 2026 Anthropic × Adaptyv Protein Design Competition. I ranked joint 13th in the Open Track selection stage for the KRAS G12D pMHC challenge.',
+		text: 'Anthropic × Adaptyv selected all three of my KRAS G12D designs for wet-lab testing. I ranked joint 13th in the Open Track selection stage.',
 		href: '#protein-design',
 	},
 	{
 		date: 'June 2026',
-		text: 'Started developing SciML AutoResearch: agent-assisted experiments with controlled evaluation on neural operator benchmarks.',
+		text: 'Started SciML AutoResearch to study agent-assisted experimentation on neural operator benchmarks.',
+		href: '#sciml-autoresearch',
 	},
 	{
 		date: 'May 2026',
-		text: 'Our scientific ML paper was accepted to ICML 2026!',
-	},
-	{
-		date: '2025-2026',
-		text: 'Conducted scientific machine learning research with Dartmouth and Berkeley collaborators.',
+		text: 'Our paper on optimization in scientific ML was accepted at ICML 2026.',
+		href: '#publications',
 	},
 	{
 		date: 'May 2026',
@@ -44,8 +43,8 @@ const publications = [
 		title:
 			'Unveiling Multi-regime Patterns in SciML: Distinct Failure Modes and Regime-specific Optimization',
 		venue: 'ICML 2026',
-		authors: 'Yuxin Wang*, Yuanzhe Hu*, Xiaokun Zhong* et al.',
-		note: '* Equal contribution · Co-first authors',
+		authors: ['Yuxin Wang*', 'Yuanzhe Hu*', 'Xiaokun Zhong*'],
+		note: '* Equal contribution',
 		links: [
 			{ label: 'Proceedings', href: 'https://proceedings.mlr.press/v306/wang26cc.html' },
 			{ label: 'arXiv', href: 'https://arxiv.org/abs/2605.29153' },
@@ -55,9 +54,9 @@ const publications = [
 ];
 
 const researchWorkflow = [
-	{ title: 'Propose a change', detail: 'Constrain agent edits to the experiment code.' },
-	{ title: 'Run a controlled experiment', detail: 'Keep evaluation and training budgets fixed.' },
-	{ title: 'Evaluate and record', detail: 'Log the decision; check selected candidates across seeds.' },
+	{ title: 'Propose', detail: 'Limit agent edits to experiment code.' },
+	{ title: 'Test', detail: 'Fix the training budget and evaluation protocol.' },
+	{ title: 'Review', detail: 'Record decisions and recheck promising runs across seeds.' },
 ];
 
 const experience = [
@@ -123,169 +122,146 @@ const projects = [
 	description="Xiaokun (Ken) Zhong is an ML researcher and engineer, ICML 2026 co-first author, working on scientific ML, autonomous research, and computational protein design."
 >
 	<main id="main-content">
-		<section class="mx-auto max-w-5xl px-6 pb-14 pt-10 sm:pb-18 sm:pt-16">
-			<div class="max-w-3xl">
-				<p class="text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">
+		<section class="mx-auto grid max-w-5xl items-center gap-8 px-6 py-10 sm:py-14 md:grid-cols-[minmax(0,1fr)_30%] lg:gap-14 lg:py-16">
+			<div>
+				<p class="text-sm font-semibold uppercase tracking-[0.16em] text-teal-700">
 					ML Researcher & Engineer
 				</p>
-				<h1 class="mt-5 text-4xl font-semibold tracking-normal text-neutral-950 sm:text-5xl">
+				<h1 class="mt-3 text-[clamp(1.625rem,8.5vw,3rem)] font-semibold leading-tight tracking-tight text-neutral-950 md:text-[2.75rem] lg:text-[3.25rem]">
 					Xiaokun (Ken) Zhong
 				</h1>
-				<p class="mt-5 max-w-2xl text-xl leading-8 text-neutral-700">
-					Scientific ML · Autonomous Research · AI for Biology
+				<p class="mt-3 text-[clamp(0.875rem,4.35vw,1.125rem)] leading-7 text-neutral-700 lg:text-xl">
+					Scientific ML · Autonomous Research <span class="max-sm:block"><span class="hidden sm:inline">· </span>AI for Biology</span>
 				</p>
-				<p class="mt-5 max-w-2xl text-base leading-7 text-neutral-700">
-					I study how machine learning models fail and build tools for systematic scientific experimentation. I’m a co-first author of an ICML 2026 paper on optimization failure modes in scientific machine learning.
+				<p class="mt-5 text-base leading-7 text-neutral-700">
+					I’m a co-first author of an <a class="research-link" href="#publications">ICML 2026 paper</a> on why optimization fails in scientific ML. I’m building <a class="research-link" href="#sciml-autoresearch">SciML AutoResearch</a> to automate experiments.
+					In my independent protein design study, all three submissions were selected for wet-lab validation.
 				</p>
-				<p class="mt-4 max-w-2xl text-base leading-7 text-neutral-600">
-					I’m developing SciML AutoResearch to automate controlled experiments. In my independent <a class="font-medium text-teal-800 underline decoration-teal-600/50 underline-offset-4 hover:decoration-teal-800" href="#protein-design">protein design study</a>, all three miniproteins I submitted were selected for wet-lab validation.
+				<p class="mt-3 text-sm leading-6 text-neutral-600">
+					BSc in Mathematics from HKUST. I’ve worked with researchers at Dartmouth and UC Berkeley.
 				</p>
-				<p class="mt-4 text-base leading-7 text-neutral-600">
-					HKUST Mathematics graduate (Computer Science Track), with research experience alongside Dartmouth and UC Berkeley collaborators.
-				</p>
-				<div class="mt-8 flex flex-wrap gap-3" aria-label="Profile links">
-					{profileLinks.map((link) =>
-						link.href ? (
-							<a
-								href={link.href}
-								target={link.external ? '_blank' : undefined}
-								rel={link.external ? 'noreferrer' : undefined}
-								class:list={[
-									'inline-flex min-h-11 items-center rounded-md px-4 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700',
-									link.primary
-										? 'bg-neutral-950 text-white hover:bg-neutral-800'
-										: 'border border-neutral-300 text-neutral-800 hover:border-teal-700 hover:text-teal-800',
-								]}
-							>
-								{link.label}
-							</a>
-						) : (
-							<span class="inline-flex min-h-11 items-center gap-2 rounded-md border border-dashed border-neutral-300 px-4 text-sm font-semibold text-neutral-500" aria-disabled="true">
-								{link.label}
-								<span class="text-xs font-medium uppercase text-teal-700">{link.note}</span>
-							</span>
-						)
-					)}
+				<div class="mt-6 flex flex-wrap items-center justify-between gap-1 sm:justify-start sm:gap-2 lg:gap-3" aria-label="Profile links">
+					{profileLinks.map((link) => (
+						<a
+							href={link.href}
+							target={link.external ? '_blank' : undefined}
+							rel={link.external ? 'noreferrer' : undefined}
+							class:list={[
+								'inline-flex min-h-10 items-center rounded-md text-[clamp(0.75rem,3.4vw,0.875rem)] font-semibold transition sm:px-3 lg:px-4',
+								link.primary
+									? 'bg-neutral-950 px-3 text-white hover:bg-neutral-800'
+									: 'border-neutral-300 text-neutral-800 hover:border-teal-700 hover:text-teal-800 sm:border',
+							]}
+						>
+							{link.shortLabel ? (
+								<>
+									<span class="max-[360px]:sr-only">{link.label}</span>
+									<span class="min-[360px]:hidden" aria-hidden="true">{link.shortLabel}</span>
+								</>
+							) : link.label}
+						</a>
+					))}
 				</div>
 			</div>
+			<figure>
+				<a href="#protein-design" class="group flex items-center gap-5 border-t border-neutral-200 pt-5 md:flex-col md:gap-4 md:border-0 md:pt-0 md:text-center">
+					<img
+						src="/research/kras-g12d-prediction.webp" width="1050" height="949"
+						alt="Predicted structure of my miniprotein (teal) with the KRAS G12D peptide (orange) and MHC (gray)."
+						class="w-1/3 max-w-36 md:w-full md:max-w-none"
+					/>
+					<span class="text-sm leading-6 text-neutral-600">
+						<span class="block font-medium text-teal-800 group-hover:underline">KRAS G12D pMHC <span aria-hidden="true">↓</span></span>
+						Predicted complex · Boltz-2
+					</span>
+				</a>
+			</figure>
 		</section>
 
-		<section id="research" class="border-t border-neutral-200 bg-white">
-			<div class="mx-auto grid max-w-5xl gap-8 px-6 py-12 sm:py-14 md:grid-cols-[220px_1fr]">
-				<div>
+		<section id="research" class="border-y border-neutral-200 bg-white">
+			<div class="mx-auto grid max-w-5xl gap-8 px-6 py-12 sm:py-14 lg:grid-cols-[220px_1fr]">
+				<div class="self-start lg:sticky lg:top-10">
 					<p class="text-sm font-semibold uppercase tracking-[0.16em] text-teal-700">Research</p>
-					<h2 class="mt-2 text-2xl font-semibold text-neutral-950">From ML failures to scientific discovery</h2>
+					<h2 class="mt-2 text-balance text-2xl font-semibold tracking-tight text-neutral-950">From ML failures to scientific discovery</h2>
+					<nav class="mt-6 hidden space-y-3 border-l border-neutral-200 pl-4 text-sm text-neutral-600 lg:block" aria-label="Research projects">
+						<a href="#publications" class="block hover:text-teal-800">Scientific ML</a>
+						<a href="#sciml-autoresearch" class="block hover:text-teal-800">SciML AutoResearch</a>
+						<a href="#protein-design" class="block hover:text-teal-800">Protein design</a>
+					</nav>
 				</div>
-				<div class="space-y-8">
+				<div class="space-y-10">
 					{publications.map((publication) => (
-						<article id="publications" class="border-t-2 border-teal-700 pt-6">
-							<p class="text-sm font-semibold text-teal-800">Published research · {publication.venue}</p>
-							<h3 class="mt-3 text-2xl font-semibold leading-8 text-neutral-950">Understanding when—and why—optimization methods fail</h3>
-							<dl class="mt-6 space-y-5">
-								<div>
-									<dt class="text-sm font-semibold text-neutral-950">Research question</dt>
-									<dd class="mt-1 text-base leading-7 text-neutral-700">Why do scientific ML models fail under different training conditions, and which optimization methods help in each regime?</dd>
-								</div>
-								<div>
-									<dt class="text-sm font-semibold text-neutral-950">Key finding</dt>
-									<dd class="mt-1 text-base leading-7 text-neutral-700">Across physics-informed neural networks, neural operators, and neural ODEs, we identify three training regimes: well-trained, under-trained, and over-trained. Optimization effectiveness depends on the regime; no single method performs well across all three.</dd>
-								</div>
-								<div>
-									<dt class="text-sm font-semibold text-neutral-950">My contribution</dt>
-									<dd class="mt-1 text-base leading-7 text-neutral-700">As a co-first author, I investigated failure modes, implemented second-order optimization pipelines in PyTorch, and built reproducible Slurm workflows for ablation studies and model behavior analysis.</dd>
-								</div>
-							</dl>
-							<div class="mt-7 border-t border-neutral-200 pt-5">
-								<h4 class="text-base font-semibold leading-7 text-neutral-950">{publication.title}</h4>
+						<article id="publications" class="border-t-2 border-teal-700 pt-5">
+							<p class="research-meta">{publication.venue} · Co-first author</p>
+							<h3 class="research-title">{publication.title}</h3>
+							<p class="mt-3 text-sm leading-6 text-neutral-700">
+								{publication.authors.map((author) => (
+									<>{author === 'Xiaokun Zhong*' ? <strong>{author}</strong> : author}, </>
+								))}et al.
+							</p>
+							<p class="mt-1 text-xs text-neutral-600">{publication.note}</p>
+							<p class="research-copy">We found three training regimes across physics-informed neural networks, neural operators, and neural ODEs. The most effective optimizer depended on whether a model was well trained, undertrained, or overtrained.</p>
+							<figure class="my-5">
+								<a class="block" href="/research/icml-2026-fig5.png" target="_blank" rel="noreferrer" aria-label="Open Figure 5 at full size">
+									<!-- Wrap the five original panels after the two PINNs on narrow screens. -->
+									<img width="1970" height="432" src="/research/icml-2026-fig5.png" alt="Loss surfaces for two PINN settings, two FNO settings, and a ResNet-18 baseline." class="max-sm:mx-auto max-sm:aspect-[776/432] max-sm:w-[65%] max-sm:object-cover max-sm:object-left" />
+									<img width="1970" height="432" src="/research/icml-2026-fig5.png" alt="" class="mt-3 aspect-[1194/432] w-full object-cover object-right sm:hidden" />
+								</a>
+								<figcaption class="mt-2 text-pretty text-sm leading-5 text-neutral-600">
+									<span class="font-medium text-neutral-900">Figure 5 from our ICML 2026 paper</span> · Loss landscapes of PINNs, FNOs, and ResNet-18.
+								</figcaption>
+							</figure>
+							<div class="border-t border-neutral-200 pt-5">
+								<h4 class="text-sm font-semibold text-neutral-950">My contribution</h4>
+								<p class="research-copy mt-1">I led the analysis of how optimizer performance varied across the three training regimes. I implemented second-order methods in PyTorch and built reproducible Slurm workflows for ablation studies.</p>
 							</div>
-							<p class="mt-3 text-sm leading-6 text-neutral-700">{publication.authors}</p>
-							<p class="mt-1 text-xs text-neutral-500">{publication.note}</p>
-							<div class="mt-4 flex flex-wrap gap-3">
-								{publication.links.map((link) =>
-									link.href ? (
-										<a class="inline-flex min-h-10 items-center rounded-md border border-neutral-300 px-3 text-sm font-semibold text-neutral-800 hover:border-teal-700 hover:text-teal-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700" href={link.href} target="_blank" rel="noreferrer">
-											{link.label}
-										</a>
-									) : (
-										<span class="inline-flex min-h-10 items-center rounded-md border border-dashed border-neutral-300 px-3 text-sm font-semibold text-neutral-500" aria-disabled="true">
-											{link.label}
-										</span>
-									)
-								)}
-							</div>
+							<ResearchLinks links={publication.links} />
 						</article>
 					))}
-					<article id="sciml-autoresearch" class="rounded-lg border border-teal-200 bg-teal-50/50 p-6 sm:p-7">
-						<p class="text-sm font-semibold text-teal-800">Implemented workflow · Ongoing research</p>
-						<h3 class="mt-3 text-2xl font-semibold text-neutral-950">SciML AutoResearch</h3>
-						<p class="mt-4 text-base leading-7 text-neutral-700">I develop agent-assisted experiment workflows for scientific ML, including Fourier neural operators (FNOs) on Darcy flow and Transolver on ShapeNet-Car. The research question is how to turn experimental feedback into useful next experiments under controlled evaluation.</p>
-						<dl class="mt-5 space-y-4">
-							<div>
-								<dt class="text-sm font-semibold text-neutral-950">My contribution</dt>
-								<dd class="mt-1 text-base leading-7 text-neutral-700">PyTorch experiment controls with constrained agent edits, fixed evaluation protocols and training budgets, and experiment records tied to code revisions.</dd>
-							</div>
-							<div>
-								<dt class="text-sm font-semibold text-neutral-950">Evaluation</dt>
-								<dd class="mt-1 text-base leading-7 text-neutral-700">Completed benchmark runs include recorded keep-or-reject decisions and confirmation across random seeds. I’m studying how diagnostic feedback changes the search process; comparative findings remain unpublished.</dd>
-							</div>
-						</dl>
-						<figure class="mt-6 border-t border-teal-200 pt-5" aria-labelledby="workflow-caption">
-							<figcaption id="workflow-caption" class="text-sm font-semibold text-neutral-950">The experiment loop</figcaption>
-							<ol class="mt-4 grid gap-4 lg:grid-cols-3">
-								{researchWorkflow.map((step, index) => (
-									<li class="border-l-2 border-teal-300 pl-3">
-										<p class="text-xs font-semibold text-teal-800">0{index + 1}</p>
-										<p class="mt-1 text-sm font-semibold leading-5 text-neutral-950">{step.title}</p>
-										<p class="mt-2 text-sm leading-6 text-neutral-600">{step.detail}</p>
-									</li>
-								))}
-							</ol>
-						</figure>
+					<article id="sciml-autoresearch" class="border-t border-neutral-200 pt-8">
+						<p class="research-meta">Ongoing research · Implemented workflow</p>
+						<h3 class="research-title">SciML AutoResearch</h3>
+						<p class="research-copy">How can an AI agent use feedback from one experiment to choose the next? I built a PyTorch workflow that links each run to a code revision and tests proposed changes under controlled conditions.</p>
+						<ol class="mt-5 grid gap-5 rounded-md bg-teal-50/60 p-5 sm:grid-cols-3" aria-label="The experiment loop">
+							{researchWorkflow.map((step, index) => (
+								<li>
+									<p class="text-sm font-semibold text-neutral-900"><span class="mr-2 text-teal-700">0{index + 1}</span>{step.title}</p>
+									<p class="mt-1 text-sm leading-6 text-neutral-700">{step.detail}</p>
+								</li>
+							))}
+						</ol>
+						<p class="research-copy">I’m studying Fourier neural operators on Darcy flow and Transolver on ShapeNet-Car. Comparative results remain unpublished.</p>
 					</article>
-					<article id="protein-design" class="rounded-lg border border-neutral-200 p-6 sm:p-7">
-						<p class="text-sm font-semibold text-teal-800">Independent research · Oct–Nov 2026</p>
-						<h3 class="mt-3 text-balance text-2xl font-semibold leading-8 text-neutral-950">AI-Driven Protein Design for <span class="inline-block">Mutation-Specific</span> Cancer Antigen Recognition</h3>
-						<p class="mt-4 text-base leading-7 text-neutral-700">Can a protein designed from scratch distinguish the KRAS G12D peptide–MHC complex from its wild-type counterpart when the two peptides differ by just one amino acid?</p>
-						<dl class="mt-5 space-y-4">
-							<div>
-								<dt class="text-sm font-semibold text-neutral-950">De novo design</dt>
-								<dd class="mt-1 text-base leading-7 text-neutral-700">I built a protein design pipeline for large-scale simulations on compute servers. I used AI coding agents to automate experiment scheduling and result tracking. Across 240 rounds of computational experiments and follow-up studies, I explored 515 distinct sequences.</dd>
-							</div>
-							<div>
-								<dt class="text-sm font-semibold text-neutral-950">Computational evaluation</dt>
-								<dd class="mt-1 text-base leading-7 text-neutral-700">I compared Boltz-2 and ESMFold2 structure predictions across random seeds for the mutant complex, the wild-type complex, and peptide-free MHC. I submitted three 80-residue miniproteins with distinct sequences on a shared backbone.</dd>
-							</div>
-						</dl>
-						<div class="mt-5 border-t border-neutral-200 pt-5">
-							<p class="text-base font-semibold text-teal-800">All three submitted designs selected for wet-lab validation</p>
-							<p class="mt-2 text-sm leading-6 text-neutral-700">2026 Anthropic × Adaptyv Protein Design Competition · Open Track (Track 3)</p>
-							<p class="mt-1 text-sm leading-6 text-neutral-600">As of <time datetime="2026-12-18">December 18, 2026</time>, binding and specificity measurements from Adaptyv’s lab are pending.</p>
-							<div class="mt-4 flex flex-wrap gap-3">
-								{proteinDesignLinks.map((link) => (
-									<a class="inline-flex min-h-10 items-center rounded-md border border-neutral-300 px-3 text-sm font-semibold text-neutral-800 hover:border-teal-700 hover:text-teal-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700" href={link.href} target="_blank" rel="noreferrer">
-										{link.label}
-									</a>
-								))}
-							</div>
+					<article id="protein-design" class="border-t border-neutral-200 pt-8">
+						<p class="research-meta">Independent research · Oct–Nov 2026</p>
+						<h3 class="research-title">AI-Driven Protein Design for <span class="inline-block">Mutation-Specific</span> Cancer Antigen Recognition</h3>
+						<p class="research-copy">Can a protein designed from scratch distinguish the KRAS G12D peptide–MHC complex from its wild-type counterpart when the two peptides differ by just one amino acid?</p>
+						<p class="research-copy">I built a protein design pipeline for large-scale simulations on compute servers. I used AI coding agents to automate experiment scheduling and result tracking. Across 240 rounds of computational experiments and follow-up studies, I explored <strong>515 distinct sequences</strong>.</p>
+						<p class="research-copy">I compared Boltz-2 and ESMFold2 predictions across random seeds for the mutant complex, the wild-type complex, and peptide-free MHC.</p>
+						<p class="research-copy">I submitted three 80-residue miniproteins with distinct sequences on a shared backbone to the 2026 Anthropic × Adaptyv Protein Design Competition.</p>
+						<div class="mt-5 border-l-2 border-teal-700 pl-4">
+							<p class="font-semibold text-teal-800">All three designs selected for wet-lab validation</p>
+							<p class="mt-1 text-sm leading-6 text-neutral-700">Joint 13th in the Open Track (Track 3) selection stage for KRAS G12D pMHC.</p>
+							<p class="text-sm leading-6 text-neutral-600">As of <time datetime="2026-12-18">December 18, 2026</time>, binding and specificity measurements from Adaptyv’s lab are pending.</p>
 						</div>
+						<ResearchLinks links={proteinDesignLinks} />
 					</article>
 				</div>
 			</div>
 		</section>
 
-		<section id="news" class="border-t border-neutral-200">
-			<div class="mx-auto grid max-w-5xl gap-8 px-6 py-12 sm:py-14 md:grid-cols-[220px_1fr]">
+		<section id="news">
+			<div class="mx-auto grid max-w-5xl gap-6 px-6 py-12 sm:py-14 md:grid-cols-[220px_1fr] md:gap-8">
 				<div>
 					<p class="text-sm font-semibold uppercase tracking-[0.16em] text-teal-700">News</p>
-					<h2 class="mt-2 text-2xl font-semibold text-neutral-950">Recent updates</h2>
+					<h2 class="mt-2 text-2xl font-semibold tracking-tight text-neutral-950">Recent updates</h2>
 				</div>
-				<ol class="space-y-5">
+				<ol class="divide-y divide-neutral-200">
 					{news.map((item) => (
-						<li class="grid gap-2 border-b border-neutral-200 pb-5 sm:grid-cols-[120px_1fr]">
-							<time class="text-sm font-semibold text-neutral-500">{item.date}</time>
-							<p class="text-base leading-7 text-neutral-700">
-								{item.text}
-								{item.href && <a class="inline-block font-medium text-teal-800 underline decoration-teal-600/50 underline-offset-4 hover:decoration-teal-800" href={item.href}>Research details</a>}
+						<li class="grid gap-1 py-4 first:pt-0 last:pb-0 sm:grid-cols-[110px_1fr]">
+							<time class="text-sm font-medium leading-6 text-neutral-600">{item.date}</time>
+							<p class="leading-6 text-neutral-700">
+								{item.href ? <a class="hover:text-teal-800 hover:underline" href={item.href}>{item.text} <span aria-hidden="true" class="text-teal-700">↑</span></a> : item.text}
 							</p>
 						</li>
 					))}

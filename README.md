@@ -14,6 +14,11 @@ Static Astro site for a one-page researcher profile connecting scientific ML, au
 - Replace `public/resume.pdf` to update the CV link at `/resume.pdf`.
 - Additional projects use compact text rows so the main research remains the focus.
 
+## Research figures
+
+- `public/research/kras-g12d-prediction.webp` is a static PyMOL rendering of a submitted Boltz-2 prediction for [one of the three designs](https://proteinbase.com/collections/anthropic-adaptyv-protein-design-competition-submission-1-1eNUHCGdDO). Teal marks the designed miniprotein, orange the peptide, and gray the MHC. Keep the prediction label visible.
+- `public/research/icml-2026-fig5.png` reproduces Figure 5 from [Wang et al., ICML 2026](https://proceedings.mlr.press/v306/wang26cc.html), PDF page 8. Credit the loss landscapes to the paper and describe Ken’s work on regime-specific optimization separately. The mobile layout wraps the image after panel (b). Check the crop if replacing the figure.
+
 ## Commands
 
 ```sh

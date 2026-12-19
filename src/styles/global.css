@@ -12,6 +12,34 @@ body {
   overflow-wrap: break-word;
 }
 
+@layer base {
+  a:focus-visible {
+    @apply rounded-sm outline-2 outline-offset-4 outline-teal-700;
+  }
+}
+
+@layer components {
+  .research-link {
+    @apply font-medium text-teal-800 underline decoration-teal-600/40 underline-offset-4 hover:decoration-teal-800;
+  }
+
+  .research-meta {
+    @apply text-sm font-semibold text-teal-800;
+  }
+
+  .research-title {
+    @apply mt-2 text-balance text-2xl font-semibold leading-8 tracking-tight text-neutral-950;
+  }
+
+  .research-copy {
+    @apply mt-4 text-pretty text-base leading-7 text-neutral-700;
+  }
+
+  .research-copy strong {
+    @apply font-semibold text-neutral-950;
+  }
+}
+
 ::selection {
   background: #ccfbf1;
   color: #134e4a;
